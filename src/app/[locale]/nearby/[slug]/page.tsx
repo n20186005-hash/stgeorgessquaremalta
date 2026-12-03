@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { guideCopy, guideLocale, guideRole, guideType, readGuide } from '@/data/nearby-guide';
+import plans from '@/data/nearby-plans.json';
 import { visitorInfo } from '@/data/nearby-visitor';
 import JsonLd from '@/components/JsonLd';
 import { notFound } from 'next/navigation';
@@ -65,12 +66,14 @@ export default async function NearbyPlace({ params }: Props) {
 
   const guide = readGuide(slug);
   const content = placeCopy(place, locale);
-  const story = guide.text[guideLocale(locale)];
+  const language = guideLocale(locale);
+  const story = guide.text[language];
+  const plan = plans[slug as keyof typeof plans][language];
   const copy = nearbyCopy(locale);
   const ui = guideCopy(locale);
   const map = placeMap(place);
   const role = ui.roles[guideRole(guide.role)].replace('{name}', place.manager);
-  const transport = copy[place.route as 'core' | 'floriana' | 'harbour' | 'three'];
+  const transport = slug === 'barrakka-lift' ? plan : copy[place.route as 'core' | 'floriana' | 'harbour' | 'three'];
   const visit = ui.visit[guideType(guide.visit)];
   const steps = guide.walk.map((stop) => places.find((item) => item.slug === stop)!);
   const stops = steps.map((stop) => [stop.text.en.name, stop.address, 'Malta'].join(', '));
@@ -78,13 +81,14 @@ export default async function NearbyPlace({ params }: Props) {
     api: '1', origin: stops[0], destination: stops[2], waypoints: stops[1], travelmode: 'walking',
   });
   const walkingLink = 'https://www.google.com/maps/dir/?' + walkingParams;
+  const ferrySchedule = 'https://www.vallettaferryservices.com/schedule/';
   const controls = await getTranslations('interface');
   const visitor = visitorInfo(slug, locale, place.route, guide.source);
   const v = visitor.ui;
   const stopNames = steps.map((stop) => placeCopy(stop, locale).name);
   const intro = v.nearby.replace('{start}', stopNames[0]).replace('{end}', stopNames[2]).replace('{time}', visitor.minutes);
   const info = [
-    [v.type, visitor.type], [copy.address, place.address], [ui.management, role],
+    [v.type, visitor.type], [copy.address, place.address], ...(place.manager ? [[ui.management, role]] : []),
     [v.duration, visitor.minutes + ' ' + v.minute], [copy.hours, visitor.hours], [copy.admission, visitor.fare],
   ];
   const photos = [{ ...place, src: place.photo }, ...guide.gallery];
@@ -125,20 +129,25 @@ export default async function NearbyPlace({ params }: Props) {
           <nav aria-label={controls('onPage')} className="max-w-6xl mx-auto flex flex-wrap gap-x-5 gap-y-2 px-4 py-4 sm:px-6">
             {[
               ['visitor-info', copy.info], ['opening-hours', copy.hours],
-              ['walking-route', ui.walk], ['photo-spots', ui.photo], ['directions', v.map],
+              ['walking-route', ui.walk], ['frequent-questions', ui.faq], ['photo-spots', ui.photo], ['directions', v.map],
             ].map(([id, label]) => (
               <a key={id} href={'#' + id} className="text-sm font-medium underline underline-offset-4" style={{ color: 'var(--accent)' }}>{label}</a>
             ))}
           </nav>
         </div>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
-          <GuideSection title={v.explore}><p className="max-w-3xl leading-relaxed">{intro}</p></GuideSection>
-          <GuideSection title={ui.plan}><p>{visit}</p></GuideSection>
+          <GuideSection title={v.explore}>
+            <p className="max-w-3xl leading-relaxed">{intro}</p>
+            {place.manager && <p className="mt-3">{role}</p>}
+          </GuideSection>
+          <GuideSection title={ui.plan}>
+            <p>{plan}</p>
+            <p className="mt-3">{visit}</p>
+          </GuideSection>
           <GuideSection title={ui.highlights}><p>{content.note}</p></GuideSection>
 
           <GuideSection title={ui.about + (locale === 'zh' ? '' : ' ') + content.name}>
-            <p className="font-semibold">{role}</p>
-
+            {place.manager && <p>{role}</p>}
             <a className="inline-block mt-3 underline" href={guide.source}>{copy.source}</a>
             {guide.source !== place.source && <a className="inline-block mt-3 ms-4 underline" href={place.source}>{copy.info}</a>}
           </GuideSection>
@@ -167,7 +176,7 @@ export default async function NearbyPlace({ params }: Props) {
 
           <GuideSection title={copy.transport}>
             <p>{transport}</p>
-            {place.route === 'three' && <a className="mt-3 block underline" href="https://www.publictransport.com.mt/other-services/valletta-ferry/">Malta Public Transport</a>}
+            {place.route === 'three' && <a className="mt-3 block underline" href={ferrySchedule}>{ui.ferry}</a>}
             <a className="mt-3 block underline" href={placeMap(place, true)}>{copy.directions}</a>
           </GuideSection>
 
@@ -177,29 +186,44 @@ export default async function NearbyPlace({ params }: Props) {
 
           <GuideSection title={ui.walk} id="walking-route">
             <ol className="list-decimal ps-6 space-y-2">
-              {steps.map((stop) => (
-                <li key={stop.slug}>{stop.slug === slug ? content.name : (
-                  <a className="underline" href={'/' + locale + '/nearby/' + stop.slug}>{placeCopy(stop, locale).name}</a>
-                )}</li>
+              {steps.map((stop, index) => (
+                <li key={stop.slug}>
+                  {stop.slug === slug ? (
+                    <>
+                      <strong>{content.name}</strong>
+                      <p>{plan}</p>
+                    </>
+                  ) : (
+                    <>
+                      <a className="underline" href={'/' + locale + '/nearby/' + stop.slug}>{stopNames[index]}</a>
+                      <span> · {stop.address}</span>
+                    </>
+                  )}
+                </li>
               ))}
             </ol>
-            <a className="mt-4 inline-block underline" href={walkingLink}>{copy.directions}</a>
+            {slug !== 'barrakka-lift' && <a className="mt-4 inline-block underline" href={walkingLink}>{copy.directions}</a>}
           </GuideSection>
 
-          <GuideSection title={v.practical}>
-            <p>{v.today}</p>
-            <details className="mt-3 py-2">
-              <summary className="cursor-pointer font-semibold">{ui.access}</summary>
-              <p className="pt-2">{ui.inside[guideType(guide.visit)]} <a className="underline" href={guide.source}>{copy.source}</a></p>
-            </details>
-            <details className="py-2">
-              <summary className="cursor-pointer font-semibold">{ui.routeQuestion}</summary>
-              <ul className="pt-2 list-disc ps-6">
+          <GuideSection title={v.practical} id="frequent-questions">
+            <h3 className="mb-2 text-xl font-semibold">{ui.faq}</h3>
+            {([
+              [ui.access, <>{ui.inside[guideType(guide.visit)]} <a className="underline" href={visitor.hoursUrl}>{v.official}</a></>],
+              [ui.first, plan],
+              [ui.durationQuestion, intro],
+              [ui.ticketQuestion, <>{visitor.fare}. <a className="underline" href={visitor.ticketUrl}>{v.tickets}</a></>],
+              [ui.routeQuestion, <ul className="list-disc ps-6">
                 {[steps[0], steps[2]].map((stop) => (
                   <li key={stop.slug}><a className="underline" href={'/' + locale + '/nearby/' + stop.slug}>{placeCopy(stop, locale).name}</a></li>
                 ))}
-              </ul>
-            </details>
+              </ul>],
+              [ui.photoQuestion, story.photoTip],
+            ] satisfies Array<[string, ReactNode]>).map(([question, answer]) => (
+              <details className="border-b py-3 last:border-b-0" style={{ borderColor: 'var(--border-color)' }} key={question}>
+                <summary className="cursor-pointer font-semibold">{question}</summary>
+                <div className="pt-2">{answer}</div>
+              </details>
+            ))}
           </GuideSection>
 
           <GuideSection title={ui.photo} id="photo-spots">

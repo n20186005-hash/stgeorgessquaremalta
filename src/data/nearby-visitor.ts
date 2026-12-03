@@ -12,7 +12,7 @@ const last = ['Last entry', '最后入场', 'L-aħħar dħul', 'Ultimo ingresso'
 const timed = (span: string, entry?: string) => weekdays.map((label, i) => label + ' ' + span + (entry ? ' · ' + last[i] + ' ' + entry : ''));
 const closures = ['Temporarily closed', '暂时关闭', 'Magħluq temporanjament', 'Temporaneamente chiuso'];
 const visits: Record<string, Times> = {
-  'grandmasters-palace': { source: 'https://heritagemalta.mt/explore/grand-masters-palace/', hours: everyDay.map((day) => day + ' 09:00–17:00'), euros: 12, notice: ['State Rooms may close for official functions. Check the palace notices for the day of your visit.', '国务厅可能因官方活动关闭，请先核对宫殿公告。', 'Is-Swali tal-Istat jistgħu jagħlqu għal attivitajiet uffiċjali. Ara l-avviżi għall-jum taż-żjara.', 'Le sale di rappresentanza possono chiudere per eventi ufficiali. Consulta gli avvisi per la data della visita.'] },
+  'grandmasters-palace': { source: 'https://heritagemalta.mt/explore/grand-masters-palace/', hours: everyDay.map((day, i) => day + ' 09:00–17:00 · ' + last[i] + ' 16:30'), euros: 12, notice: ['State Rooms may close for official functions. Check the palace notices for the day of your visit.', '国务厅可能因官方活动关闭，请先核对宫殿公告。', 'Is-Swali tal-Istat jistgħu jagħlqu għal attivitajiet uffiċjali. Ara l-avviżi għall-jum taż-żjara.', 'Le sale di rappresentanza possono chiudere per eventi ufficiali. Consulta gli avvisi per la data della visita.'] },
   'st-johns-co-cathedral': { source: 'https://www.stjohnscocathedral.com/visit/', hours: timed('09:00–16:45', '16:00'), euros: 15, notice: ['Tourist visits close on Sundays and public holidays.', '周日及公众假期不开放旅游参观。', 'Iż-żjarat turistiċi ma jsirux il-Ħadd u fil-btajjel pubbliċi.', 'Le visite turistiche sono sospese la domenica e nei festivi.'] },
   'fort-st-elmo': { source: 'https://heritagemalta.mt/explore/fort-st-elmo-national-war-museum/', euros: 10 },
   'national-museum-of-archaeology': { source: heritageHours, hours: everyDay.map((day, i) => day + ' 09:00–17:00 · ' + last[i] + ' 16:30'), euros: 8, notice: ['This rate applies from 21 November 2026 to 16 May 2027.', '该票价适用于 2026 年 11 月 21 日至 2027 年 5 月 16 日。', 'Dan in-noll japplika mill-21 ta’ Novembru 2026 sas-16 ta’ Mejju 2027.', 'Tariffa valida dal 21 novembre 2026 al 16 maggio 2027.'] },
@@ -20,9 +20,21 @@ const visits: Record<string, Times> = {
   'muza': { source: 'https://heritagemalta.mt/explore/muza/' },
   'casa-rocca-piccola': { source: 'https://casaroccapiccola.com/ticket/', hoursLink: 'https://casaroccapiccola.com/contact-us/', hours: timed('10:00–17:00'), euros: 12 },
   'fortress-builders-interpretation-centre': { source: heritageHours, hours: closures },
-  'saluting-battery': { source: 'https://www.salutingbattery.com/visit', hours: timed('09:30–17:30', '17:00'), euros: 3 },
-  'barrakka-lift': { source: 'https://www.transport.gov.mt/land/public-transport/other-public-transport/barrakka-lift-826', fare: ['€1 same-day return', '当日往返 €1', '€1 bir-ritorn fl-istess jum', '€1 andata e ritorno in giornata'] },
-  'lascaris-war-rooms': { source: 'https://www.lascariswarrooms.com/visit', hours: timed('09:30–17:30', '17:00'), euros: 20 },
+  'saluting-battery': {
+    source: 'https://www.salutingbattery.com/visit', hours: timed('09:30–17:30', '17:00'), euros: 3,
+    notice: ['Gun salutes are scheduled for 12:00 and 16:00 on opening days. Arrive 15 minutes early. On-site tickets are card-only.',
+      '开放日的礼炮鸣放安排在 12:00 和 16:00。建议提前 15 分钟到场，现场购票只收银行卡。',
+      'Fil-ġranet tal-ftuħ, is-saluti jsiru f’nofsinhar u fl-16:00. Wasal 15-il minuta qabel. Il-biljetti fuq il-post jitħallsu bil-kard biss.',
+      'Nei giorni di apertura gli spari sono in programma alle 12:00 e alle 16:00. Arriva 15 minuti prima. In biglietteria si paga solo con carta.'],
+  },
+  'barrakka-lift': { source: 'https://www.transport.gov.mt/maritime/ports-commercial/barrakka-lift-826', fare: ['€1 same-day return', '当日往返 €1', '€1 bir-ritorn fl-istess jum', '€1 andata e ritorno in giornata'] },
+  'lascaris-war-rooms': {
+    source: 'https://www.lascariswarrooms.com/visit', hours: timed('09:30–17:30', '17:00'), euros: 20,
+    notice: ['Guided tours start at 10:30 and 12:30 and cost an extra €5 for visitors aged 16 and over. On-site tickets are card-only.',
+      '导览在 10:30 和 12:30 开始，16 岁及以上游客加付 €5。现场购票只收银行卡。',
+      'Iż-żjarat bi gwida jibdew fl-10:30 u fin-12:30 u jiswew €5 aktar għal min għandu 16-il sena jew aktar. Il-biljetti fuq il-post jitħallsu bil-kard biss.',
+      'Le visite guidate partono alle 10:30 e alle 12:30 e costano €5 in più dai 16 anni. In biglietteria si paga solo con carta.'],
+  },
   'fort-st-angelo': { source: 'https://heritagemalta.mt/explore/fort-st-angelo/', euros: 10 },
   'inquisitors-palace': { source: 'https://heritagemalta.mt/explore/the-inquisitors-palace/', euros: 6 },
   'malta-maritime-museum': { source: 'https://heritagemalta.mt/explore/malta-maritime-museum/', hours: closures },
