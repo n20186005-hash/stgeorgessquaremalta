@@ -1,11 +1,11 @@
 'use client';
 
-import { useTranslations, useMessages } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 export default function RouteSection() {
   const t = useTranslations('route');
-  const messages = useMessages() as any;
-  const steps = (messages?.route?.steps || []) as string[];
+  const steps = t.raw('steps') as string[];
+  const faq = t.raw('faq') as [string, string][];
 
   return (
     <section className="section-padding" style={{ background: 'var(--bg-secondary)' }}>
@@ -30,18 +30,25 @@ export default function RouteSection() {
           />
 
           <div className="space-y-6">
-            {steps.map((_, i) => {
+            {steps.map((description, i) => {
               const step = i + 1;
               return (
                 <RouteStep
                   key={step}
                   step={step}
-                  description={t(`steps.${i}` as any)}
+                  description={description}
                 />
               );
             })}
           </div>
         </div>
+        <h3 className="mt-10 mb-2 text-xl font-semibold">{t('faqTitle')}</h3>
+        {faq.map(([question, answer]) => (
+          <details key={question} className="border-b py-3 last:border-b-0" style={{ borderColor: 'var(--border-color)' }}>
+            <summary className="cursor-pointer font-semibold">{question}</summary>
+            <p className="pt-2">{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

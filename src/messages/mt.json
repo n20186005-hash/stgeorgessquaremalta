@@ -9,8 +9,8 @@
     "onPage": "F’din il-paġna"
   },
   "meta": {
-    "title": "St. George's Square Valletta: Gwida, Avvenimenti u Storja",
-    "description": "Ippjana żjara tiegħek lejn St. George's Square (Misraħ San Ġorġ) f'Valletta, Malta — vvalutata 4.6/5 minn 5,405 viżitatur. B'xejn u miftuħa 24 siegħa, ħdejn il-Palazz tal-Gran Mastro u l-Katidral ta' San Ġwann. Avvenimenti, kif tasal u parkeġġ."
+    "title": "Misraħ San Ġorġ fil-Belt Valletta | Mixja sal-Palazz u l-Konkatidral",
+    "description": "Minn Bieb il-Belt sa Misraħ San Ġorġ bil-mixi. Qabbel il-ħinijiet tal-Konkatidral ta’ San Ġwann u tal-Palazz tal-Gran Mastru qabel tagħżel minn fejn tibda."
   },
   "header": {
     "nearby": "Fil-qrib",
@@ -61,7 +61,7 @@
       {
         "id": "layout",
         "title": "Arkitettura u Disinn",
-        "content": "Il-pjazza hija mdawra b'bini Barokk splendidu, inkluż il-Katidral ta' San Ġwann u bini amministrattivi storiċi. Id-disinn tagħha jirrifletti l-arkitettura tal-belt kapitali."
+        "content": "Il-Palazz tal-Gran Mastru jagħti fuq Misraħ San Ġorġ. Biex tara ż-żewġ kampnari tal-Konkatidral imxi lura tul Triq ir-Repubblika lejn Bieb il-Belt u dur għal Pjazza San Ġwann."
       },
       {
         "id": "culture",
@@ -119,14 +119,41 @@
     "drivingDesc": "Sahansitra li Valletta għandha toroq dojoq, huwa rakkomandat li tilqa' fil-parkeġġi pubbliċi fil-belt u timxi."
   },
   "route": {
-    "title": "Rotta Rakkomandata",
-    "overview": "Esperjenza l-istorja u l-kultura ta' Valletta f'din ir-rota.",
+    "title": "Minn Bieb il-Belt sa Misraħ San Ġorġ",
+    "overview": "Iltaqgħu fil-misraħ bejn iż-żewġ żjarat. Qabel titilqu minn Bieb il-Belt araw l-avviżi taż-żewġ postijiet, speċjalment jekk ikun hemm attività statali.",
     "steps": [
-      "Ibda minn St. George's Square u ammira l-arkitettura Barokka tagħha",
-      "Żur il-Katidral ta' San Ġwann fil-viċin",
-      "Mixi lejn il-Palazz il-Gran Mastru",
-      "Esplora s-Suq il-Ġdid (Merchants Street)",
-      "Spiċċa b'veduta tal-Port il-Kbir minn Upper Barrakka Gardens"
+      "Idħol minn Bieb il-Belt u imxi tul Triq ir-Repubblika lejn il-Konkatidral ta’ San Ġwann.",
+      "F’ġurnata b’ħinijiet normali ibda mill-Konkatidral. Jekk trid tara l-pitturi ta’ Caravaggio, ara l-avviżi tal-Oratorju.",
+      "Kompli tul Triq ir-Repubblika sa Misraħ San Ġorġ. Minn nofs il-misraħ tista’ tara l-faċċata kollha tal-Palazz.",
+      "Fid-daħla tal-Palazz ara l-avviżi għas-Swali tal-Istat u għall-Armerija. Qabel tixtri biljett ara jekk tistax iżżur is-swali li jinteressawk.",
+      "Jekk fadallek ħin kompli tul Triq ir-Repubblika sa Casa Rocca Piccola. Inkella erġa’ lura lejn Bieb il-Belt mill-istess triq."
+    ],
+    "faqTitle": "Mistoqsijiet dwar il-mixja",
+    "faq": [
+      [
+        "Kif nagħraf il-misraħ it-tajjeb fuq il-mappa?",
+        "Fittex Misraħ San Ġorġ fil-Belt Valletta, Malta. Fuq il-mappa għandek tara l-Palazz tal-Gran Mastru jħares fuq il-misraħ."
+      ],
+      [
+        "Għandi bżonn biljett tal-Palazz biex nara l-misraħ?",
+        "Tista’ tara l-faċċata mill-misraħ bla ħlas. Biex tara l-kollezzjonijiet ta’ ġewwa hemm biljett separat."
+      ],
+      [
+        "X’nista’ nara f’nofs siegħa?",
+        "Imxi mill-Konkatidral sal-misraħ u qabbel iż-żewġ faċċati. Ħalli ż-żjarat ta’ ġewwa għal darba oħra biex tevita l-kjuwijiet."
+      ],
+      [
+        "Meta jaqbel nibda mill-Palazz?",
+        "Jekk jagħlaq kmieni mur dritt sal-Palazz minn Triq ir-Repubblika. Int u ġej lura idħol il-Konkatidral jekk tilħaq l-aħħar dħul."
+      ],
+      [
+        "X’nista’ nagħmel il-Ħadd?",
+        "Ara l-Konkatidral minn barra u kompli lejn il-misraħ. Iċċekkja l-kalendarju tal-Palazz qabel tippjana żjara ġewwa."
+      ],
+      [
+        "Fejn niltaqgħu jekk ikun hemm attività f’nofs il-misraħ?",
+        "Iltaqgħu fuq in-naħa ta’ Triq ir-Repubblika u aqsmu l-post fuq il-mappa. Jekk hemm il-barrieri wkoll, agħżlu post ċar barra ż-żona magħluqa."
+      ]
     ]
   },
   "photoSpots": {

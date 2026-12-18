@@ -9,8 +9,8 @@
     "onPage": "On this page"
   },
   "meta": {
-    "title": "St. George's Square Valletta: Visitor Guide, Events & History",
-    "description": "Plan your visit to St. George's Square (Misraħ San Ġorġ) in Valletta, Malta — rated 4.6/5 by 5,405 travellers. Free and open 24 hours, by the Grandmaster's Palace and St. John's Co-Cathedral. Events, how to get there & parking."
+    "title": "St George’s Square, Valletta | Palace and cathedral walk",
+    "description": "What to see in Valletta on foot from City Gate to St George’s Square. Fit St John’s Co-Cathedral and the Grand Master’s Palace around last admission and closures."
   },
   "header": {
     "nearby": "Nearby",
@@ -61,7 +61,7 @@
       {
         "id": "layout",
         "title": "Architecture & Layout",
-        "content": "The square is surrounded by splendid Baroque buildings, including St. John's Co-Cathedral and historic administrative buildings. The design reflects the capital city's architecture."
+        "content": "The Grand Master’s Palace faces St George’s Square. For the twin bell towers of St John’s Co-Cathedral, walk back along Republic Street towards City Gate and turn into St John’s Square."
       },
       {
         "id": "culture",
@@ -119,14 +119,41 @@
     "drivingDesc": "Given the narrow streets in Valletta, it is recommended to park in public parking lots in the city and walk."
   },
   "route": {
-    "title": "Recommended Route",
-    "overview": "Experience the history and culture of Valletta on this route.",
+    "title": "From City Gate to St George’s Square",
+    "overview": "Use the square as a meeting point between visits. Check both venues before leaving City Gate, especially if a state function is scheduled.",
     "steps": [
-      "Start at St. George's Square and admire its Baroque architecture",
-      "Visit St. John's Co-Cathedral nearby",
-      "Walk towards the Grand Master's Palace",
-      "Explore the New Market (Merchants Street)",
-      "End with a view of the Grand Harbour from Upper Barrakka Gardens"
+      "Enter Valletta through City Gate and follow Republic Street towards St John’s Co-Cathedral.",
+      "Visit the co-cathedral first on a normal sightseeing day. Check the Oratory notice if you are here for Caravaggio.",
+      "Continue along Republic Street to St George’s Square. Step back towards the centre to take in the palace frontage.",
+      "Check the palace entrance notices for the State Rooms and Armoury. Choose the rooms you want to see before buying a ticket.",
+      "If you still have time, continue along Republic Street to Casa Rocca Piccola. Otherwise retrace your steps towards City Gate."
+    ],
+    "faqTitle": "Questions about the walk",
+    "faq": [
+      [
+        "Which St George’s Square should I select on the map?",
+        "Look for Misraħ San Ġorġ in Valletta, Malta. The Grand Master’s Palace should face the square on your map."
+      ],
+      [
+        "Do I need a palace ticket to see the square?",
+        "You can see the façade from the public square for free. Entry to the palace collections is separate."
+      ],
+      [
+        "What if I only have half an hour?",
+        "Stay outside. Walk from the co-cathedral to the square, compare the two façades and leave the indoor visits for another day."
+      ],
+      [
+        "When should I reverse the walk?",
+        "If the palace closes early, go straight there along Republic Street. Stop at the co-cathedral on the way back if you can arrive before last admission."
+      ],
+      [
+        "What can I do on Sunday?",
+        "See the co-cathedral from outside, then continue to the square. Check the palace calendar before counting on an indoor visit."
+      ],
+      [
+        "Where should we meet if an event blocks the centre?",
+        "Agree on the Republic Street side of the square and share the map pin. If barriers cover that side, pick a meeting point outside the cordon."
+      ]
     ]
   },
   "photoSpots": {

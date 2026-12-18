@@ -9,8 +9,8 @@
     "onPage": "In questa pagina"
   },
   "meta": {
-    "title": "St. George's Square Valletta: Guida, Eventi e Storia",
-    "description": "Pianifica la tua visita a St. George's Square (Misraħ San Ġorġ) a Valletta, Malta — valutata 4.6/5 da 5.405 visitatori. Gratuita e aperta 24 ore, vicino al Palazzo del Gran Maestro e alla Cattedrale di San Giovanni. Eventi, come arrivare e parcheggio."
+    "title": "Piazza San Giorgio a Valletta | A piedi tra Palazzo e Concattedrale",
+    "description": "Cosa vedere a Valletta a piedi da City Gate a piazza San Giorgio. Organizza le visite alla Concattedrale e al Palazzo del Gran Maestro in base agli ultimi ingressi."
   },
   "header": {
     "nearby": "Dintorni",
@@ -61,7 +61,7 @@
       {
         "id": "layout",
         "title": "Architettura e Design",
-        "content": "La piazza è circondata da splendidi edifici barocchi, inclusa la Cattedrale di San Giovanni e edifici amministrativi storici. Il design riflette l'architettura della capitale."
+        "content": "Il Palazzo del Gran Maestro si affaccia su piazza San Giorgio. Per vedere i due campanili della Concattedrale torna lungo Republic Street verso City Gate e svolta in piazza San Giovanni."
       },
       {
         "id": "culture",
@@ -119,14 +119,41 @@
     "drivingDesc": "Data la presenza di strade strette a Valletta, è consigliato parcheggiare nei parcheggi pubblici della città e proseguire a piedi."
   },
   "route": {
-    "title": "Itinerario Consigliato",
-    "overview": "Vivi la storia e la cultura di Valletta in questo itinerario.",
+    "title": "Da City Gate a piazza San Giorgio",
+    "overview": "Usa la piazza come punto di ritrovo tra le due visite. Prima di partire da City Gate controlla gli avvisi di entrambe le sedi, soprattutto in caso di cerimonie di Stato.",
     "steps": [
-      "Inizia da St. George's Square e ammira la sua architettura barocca",
-      "Visita la Cattedrale di San Giovanni nelle vicinanze",
-      "Passeggia verso il Palazzo del Gran Maestro",
-      "Esplora il Mercato Nuovo (Merchants Street)",
-      "Concludi con una vista del Grand Harbour dai Giardini Upper Barrakka"
+      "Entra a Valletta da City Gate e segui Republic Street verso la Concattedrale di San Giovanni.",
+      "Nei giorni con orario regolare visita prima la Concattedrale. Se vieni per Caravaggio controlla gli avvisi sull’Oratorio.",
+      "Prosegui lungo Republic Street fino a piazza San Giorgio. Spostati verso il centro per abbracciare con lo sguardo l’intera facciata del Palazzo.",
+      "All’ingresso del Palazzo leggi gli avvisi sulle Sale di Stato e sull’Armeria. Prima di pagare verifica che le sale di tuo interesse siano aperte.",
+      "Se hai ancora tempo prosegui lungo Republic Street fino a Casa Rocca Piccola. Altrimenti torna verso City Gate per la stessa strada."
+    ],
+    "faqTitle": "Domande sul percorso",
+    "faq": [
+      [
+        "Quale piazza San Giorgio devo cercare sulla mappa?",
+        "Cerca Misraħ San Ġorġ a Valletta, Malta. Verifica che sulla piazza si affacci il Palazzo del Gran Maestro."
+      ],
+      [
+        "Serve il biglietto del Palazzo per vedere la piazza?",
+        "Puoi ammirare gratuitamente la facciata dalla piazza pubblica. Le collezioni all’interno hanno un ingresso separato."
+      ],
+      [
+        "Cosa posso vedere in mezz’ora?",
+        "Resta all’aperto. Cammina dalla Concattedrale alla piazza e confronta le due facciate. Rimanda gli interni a quando avrai più tempo."
+      ],
+      [
+        "Quando conviene invertire il percorso?",
+        "Se il Palazzo chiude in anticipo raggiungilo subito lungo Republic Street. Al ritorno fermati alla Concattedrale se sei in tempo per l’ultimo ingresso."
+      ],
+      [
+        "Cosa posso fare di domenica?",
+        "Guarda la Concattedrale dall’esterno e prosegui verso la piazza. Controlla il calendario del Palazzo prima di programmare una visita interna."
+      ],
+      [
+        "Dove incontrarsi se un evento occupa il centro della piazza?",
+        "Datevi appuntamento sul lato di Republic Street e condividete la posizione sulla mappa. Se ci sono transenne anche lì scegliete un punto preciso fuori dall’area delimitata."
+      ]
     ]
   },
   "photoSpots": {

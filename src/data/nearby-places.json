@@ -1,7 +1,7 @@
 [
   {
     "slug": "grandmasters-palace",
-    "address": "Republic Street, Valletta",
+    "address": "St George’s Square, Valletta",
     "route": "core",
     "public": false,
     "manager": "Heritage Malta",
@@ -14,7 +14,7 @@
         "note": "Follow the arcades into the palace courtyards, then allow time for the armoury’s helmets and horse armour."
       },
       "zh": {
-        "name": "大教长宫",
+        "name": "大团长宫",
         "note": "先看宫廷庭院的拱廊，再为军械库的头盔与马铠预留时间。"
       },
       "mt": {

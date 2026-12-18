@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of routing.locales) {
-    const homeUrl = `${BASE_URL}/${locale}/`;
+    const homeUrl = `${BASE_URL}/${locale}`;
     entries.push({
       url: homeUrl,
       lastModified: new Date(),
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       alternates: {
         languages: Object.fromEntries(
-          routing.locales.map((l) => [l, `${BASE_URL}/${l}/`])
+          routing.locales.map((l) => [l, `${BASE_URL}/${l}`])
         ),
       },
     });

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { guideCopy, guideLocale, guideRole, guideType, readGuide } from '@/data/nearby-guide';
+import walk from '@/data/valletta-walk.json';
 import plans from '@/data/nearby-plans.json';
 import { visitorInfo } from '@/data/nearby-visitor';
 import JsonLd from '@/components/JsonLd';
@@ -13,6 +14,12 @@ import Footer from '@/components/Footer';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+function walkGuide(slug: string, locale: string) {
+  if (slug === 'grandmasters-palace' || slug === 'st-johns-co-cathedral') {
+    return walk[slug][guideLocale(locale)];
+  }
+}
+
 export function generateStaticParams() {
   return places.map(({ slug }) => ({ slug }));
 }
@@ -23,10 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!place) notFound();
   const content = placeCopy(place, locale);
   const guide = readGuide(slug);
+  const extra = walkGuide(slug, locale);
   const url = `${siteUrl}/${locale}/nearby/${slug}`;
   return {
-    title: content.name,
-    description: guide.text[guideLocale(locale)].history,
+    title: extra?.title ?? content.name,
+    description: extra?.description ?? guide.text[guideLocale(locale)].history,
     alternates: {
       canonical: url,
       languages: Object.fromEntries(routing.locales.map((item) => [item, `${siteUrl}/${item}/nearby/${slug}`])),
@@ -67,6 +75,9 @@ export default async function NearbyPlace({ params }: Props) {
   const guide = readGuide(slug);
   const content = placeCopy(place, locale);
   const language = guideLocale(locale);
+  const extra = walkGuide(slug, locale);
+  const companionSlug = slug === 'grandmasters-palace' ? 'st-johns-co-cathedral' : 'grandmasters-palace';
+  const companion = extra && places.find(p => p.slug === companionSlug);
   const story = guide.text[language];
   const plan = plans[slug as keyof typeof plans][language];
   const copy = nearbyCopy(locale);
@@ -141,10 +152,14 @@ export default async function NearbyPlace({ params }: Props) {
             {place.manager && <p className="mt-3">{role}</p>}
           </GuideSection>
           <GuideSection title={ui.plan}>
-            <p>{plan}</p>
-            <p className="mt-3">{visit}</p>
+            <p>{extra?.plan ?? plan}</p>
+            {companion ? (
+              <a className="mt-3 inline-block underline" href={`/${locale}/nearby/${companion.slug}`}>
+                {placeCopy(companion, locale).name}
+              </a>
+            ) : <p className="mt-3">{visit}</p>}
           </GuideSection>
-          <GuideSection title={ui.highlights}><p>{content.note}</p></GuideSection>
+          <GuideSection title={ui.highlights}><p>{content.note}</p>{extra && <p className="mt-3">{extra.highlight}</p>}</GuideSection>
 
           <GuideSection title={ui.about + (locale === 'zh' ? '' : ' ') + content.name}>
             {place.manager && <p>{role}</p>}
@@ -208,11 +223,13 @@ export default async function NearbyPlace({ params }: Props) {
           <GuideSection title={v.practical} id="frequent-questions">
             <h3 className="mb-2 text-xl font-semibold">{ui.faq}</h3>
             {([
-              [ui.access, <>{ui.inside[guideType(guide.visit)]} <a className="underline" href={visitor.hoursUrl}>{v.official}</a></>],
-              [ui.first, plan],
-              [ui.durationQuestion, intro],
+              ...(extra ? extra.faq.map(([q, a]): [string, ReactNode] => [q, a]) : [
+                [ui.access, <>{ui.inside[guideType(guide.visit)]} <a className="underline" href={visitor.hoursUrl}>{v.official}</a></>],
+                [ui.first, plan],
+                [ui.durationQuestion, intro],
+              ] satisfies Array<[string, ReactNode]>),
               [ui.ticketQuestion, <>{visitor.fare}. <a className="underline" href={visitor.ticketUrl}>{v.tickets}</a></>],
-              [ui.routeQuestion, <ul className="list-disc ps-6">
+              [ui.routeQuestion, <ul key="walk-stops" className="list-disc ps-6">
                 {[steps[0], steps[2]].map((stop) => (
                   <li key={stop.slug}><a className="underline" href={'/' + locale + '/nearby/' + stop.slug}>{placeCopy(stop, locale).name}</a></li>
                 ))}

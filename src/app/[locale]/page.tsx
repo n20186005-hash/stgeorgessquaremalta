@@ -27,7 +27,7 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   const messages = (await getMessages()) as { meta?: { description?: string } };
-  const selfUrl = `${BASE_URL}/${locale}/`;
+  const selfUrl = `${BASE_URL}/${locale}`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
